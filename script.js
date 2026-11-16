@@ -1,13 +1,15 @@
 //alert
-const myName = "Muayad";
+
+const myName = "Muayad" /* prompt("What is your name?") */;
 let greeting = `Welcome to ${myName}'s portfolio website`;
 alert(greeting);
 
 // Select the button
 const darkModeButton = document.querySelector('.dark-mode-button');
 
-// Check if the user previously selected dark mode (saved in browser memory)
+// Get the user choice before is it dark or light mode 
 const currentTheme = localStorage.getItem('theme');
+
 if (currentTheme === 'dark') {
     document.body.classList.add('dark-mode');
     darkModeButton.textContent = 'Light';
@@ -18,10 +20,11 @@ darkModeButton.addEventListener('click', () => {
     // Toggle the 'dark-mode' class on the body element
     document.body.classList.toggle('dark-mode');
     
-    // Update the button text and save the preference
+    // if body has dark-mode class → write 'dark' to storage; else write 'light'
     if (document.body.classList.contains('dark-mode')) {
         darkModeButton.textContent = 'Light';
         localStorage.setItem('theme', 'dark');
+
     } else {
         darkModeButton.textContent = 'Dark';
         localStorage.setItem('theme', 'light');
@@ -31,7 +34,7 @@ darkModeButton.addEventListener('click', () => {
 document.addEventListener('DOMContentLoaded', () => {
     const toggleBtn = document.getElementById('toggle-experience');
     const experienceBlocks = document.getElementById('my-experience-blocks');
-
+// Only set up the click behavior if both elements exist.
     if (toggleBtn && experienceBlocks) {
         toggleBtn.addEventListener('click', () => {
             const isHidden = experienceBlocks.classList.toggle('hidden');

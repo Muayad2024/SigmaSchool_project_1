@@ -1,13 +1,29 @@
 //alert
 
-const myName = "Muayad" /* prompt("What is your name?") */;
-let greeting = `Welcome to ${myName}'s portfolio website`;
+const myName = prompt("What is your name?");
+const mood = prompt("What is your mode?");
+function nullyValName (value) {
+    if (value !== null) {
+        return value;
+    }
+    else {
+        return "Guest";
+    }
+}
+
+function nullyValMood (value) {
+    if (value !== null) {
+        return value;
+    }
+    else {
+        return "not known";
+    }
+}
+
+let greeting = `Welcome to ${nullyValName (myName)}'s portfolio website my mood today is ${nullyValMood (mood)}`;
 alert(greeting);
 
-// Select the button
 const darkModeButton = document.querySelector('.dark-mode-button');
-
-// Get the user choice before is it dark or light mode 
 const currentTheme = localStorage.getItem('theme');
 
 if (currentTheme === 'dark') {
@@ -15,12 +31,12 @@ if (currentTheme === 'dark') {
     darkModeButton.textContent = 'Light';
 }
 
-// Add a click event listener to the button
+
 darkModeButton.addEventListener('click', () => {
-    // Toggle the 'dark-mode' class on the body element
+
     document.body.classList.toggle('dark-mode');
     
-    // if body has dark-mode class → write 'dark' to storage; else write 'light'
+    
     if (document.body.classList.contains('dark-mode')) {
         darkModeButton.textContent = 'Light';
         localStorage.setItem('theme', 'dark');
@@ -34,12 +50,12 @@ darkModeButton.addEventListener('click', () => {
 document.addEventListener('DOMContentLoaded', () => {
     const toggleBtn = document.getElementById('toggle-experience');
     const experienceBlocks = document.getElementById('my-experience-blocks');
-// Only set up the click behavior if both elements exist.
+
     if (toggleBtn && experienceBlocks) {
         toggleBtn.addEventListener('click', () => {
             const isHidden = experienceBlocks.classList.toggle('hidden');
             
-            // Update button text based on state
+            
             if (isHidden) {
                 toggleBtn.textContent = 'Show';
             } else {

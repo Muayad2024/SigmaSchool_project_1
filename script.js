@@ -1,26 +1,8 @@
 //alert
 
-const myName = prompt("What is your name?");
-const mood = prompt("What is your mode?");
-function nullyValName (value) {
-    if (value !== null) {
-        return value;
-    }
-    else {
-        return "Guest";
-    }
-}
+const myName = "Muayad"; 
 
-function nullyValMood (value) {
-    if (value !== null) {
-        return value;
-    }
-    else {
-        return "not known";
-    }
-}
-
-let greeting = `Welcome to ${nullyValName (myName)}'s portfolio website my mood today is ${nullyValMood (mood)}`;
+let greeting = `Welcome to ${myName}'s portfolio website`;
 alert(greeting);
 
 const darkModeButton = document.querySelector('.dark-mode-button');

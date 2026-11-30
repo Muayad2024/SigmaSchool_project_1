@@ -361,7 +361,7 @@ header {
 }
 
 .exp-list li::marker {
-    color: #99c9ff; /* Makes the bullets blue */
+    color: #99c9ff;
 }
 
 /* Utility class for hiding */
@@ -508,5 +508,31 @@ header {
 
 /* Make the logo white in Dark Mode */
 body.dark-mode .social-icon-img {
-    filter: invert(1) brightness(2);
+    filter: invert(1);
 }
+
+/* #teamWorkRed {
+    background-color: red;
+    color: white;
+}
+
+#leadeRshipBlue {
+    background-color: blue;
+    color: white;
+}
+
+.red, .blue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;              
+    color: var(--text-main);            
+    background-color: var(--skill-bg);
+    border: 1px solid var(--skill-border);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+} */
